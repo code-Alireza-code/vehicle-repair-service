@@ -132,8 +132,8 @@ Make sure the following are installed:
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
-cd VehicleRepairService
+git clone https://github.com/code-Alireza-code/vehicle-repair-service.git
+cd vehicle-repair-service
 ```
 
 ### 2. Configure the Backend
