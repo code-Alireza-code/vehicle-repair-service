@@ -4,13 +4,12 @@ import { Plus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { formatPersianCurrency } from "@/lib/formatters";
 
 import { useServices } from "../hooks/useServices";
 import type { Service } from "../types/service.types";
 import { CreateServiceDialog } from "./CreateServiceDialog";
 import { EditServiceDialog } from "./EditServiceDialog";
-
-const priceFormatter = new Intl.NumberFormat("fa-IR");
 
 export default function AdminServices() {
   const { data: services, isLoading, isError, refetch } = useServices();
@@ -71,7 +70,7 @@ export default function AdminServices() {
               </div>
 
               <span className="whitespace-nowrap text-sm">
-                {priceFormatter.format(service.price)} تومان
+                {formatPersianCurrency(service.price)}
               </span>
 
               <Badge variant={service.isActive ? "default" : "secondary"}>

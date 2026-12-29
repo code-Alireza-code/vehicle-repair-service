@@ -42,7 +42,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { toEnglishDigits } from "@/lib/toEnglishDigits";
+import { toEnglishDigits } from "@/lib/formatters";
 import { getJalaliYear } from "@/lib/getJalaliYear";
 
 type VehicleFormProps = {

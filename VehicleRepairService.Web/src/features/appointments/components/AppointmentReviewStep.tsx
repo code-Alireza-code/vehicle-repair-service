@@ -2,6 +2,7 @@ import { CalendarDays, CarFront, Clock, Wrench } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import type { Vehicle } from "@/features/vehicles/types/vehicle.types";
 import type { Service } from "@/features/services/types/service.types";
+import { formatPersianCurrency } from "@/lib/formatters";
 
 type AppointmentReviewStepProps = {
   vehicle: Vehicle;
@@ -19,8 +20,6 @@ const timeFormatter = new Intl.DateTimeFormat("fa-IR", {
   hour: "2-digit",
   minute: "2-digit",
 });
-
-const priceFormatter = new Intl.NumberFormat("fa-IR");
 
 export function AppointmentReviewStep({
   vehicle,
@@ -80,7 +79,7 @@ export function AppointmentReviewStep({
         <div className="mt-5 flex items-center justify-between border-t pt-4">
           <span className="text-sm text-muted-foreground">هزینه خدمت</span>
           <span className="text-lg font-bold text-primary">
-            {priceFormatter.format(service.price)} تومان
+            {formatPersianCurrency(service.price)}
           </span>
         </div>
       </div>

@@ -14,6 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { formatPersianNumber } from "@/lib/formatters";
 
 type DateTimeSelectionStepProps = {
   selectedDateTime: string | null;
@@ -25,12 +26,6 @@ const hours = Array.from({ length: 10 }, (_, i) =>
 );
 
 const minutes = ["00", "30"];
-
-function toPersianNumber(value: string): string {
-  return new Intl.NumberFormat("fa-IR", {
-    useGrouping: false,
-  }).format(Number(value));
-}
 
 function getStartOfToday(): Date {
   const today = new Date();
@@ -150,14 +145,16 @@ export function DateTimeSelectionStep({
           >
             <SelectTrigger className="h-11 w-full">
               <SelectValue placeholder="ساعت">
-                {selectedHour ? toPersianNumber(selectedHour) : "ساعت"}
+                {selectedHour
+                  ? formatPersianNumber(selectedHour, false)
+                  : "ساعت"}
               </SelectValue>
             </SelectTrigger>
 
             <SelectContent>
               {hours.map((hour) => (
                 <SelectItem key={hour} value={hour}>
-                  {toPersianNumber(hour)}
+                  {formatPersianNumber(hour, false)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -169,14 +166,16 @@ export function DateTimeSelectionStep({
           >
             <SelectTrigger className="h-11 w-full">
               <SelectValue placeholder="دقیقه">
-                {selectedMinute ? toPersianNumber(selectedMinute) : "دقیقه"}
+                {selectedMinute
+                  ? formatPersianNumber(selectedMinute, false)
+                  : "دقیقه"}
               </SelectValue>
             </SelectTrigger>
 
             <SelectContent>
               {minutes.map((minute) => (
                 <SelectItem key={minute} value={minute}>
-                  {toPersianNumber(minute)}
+                  {formatPersianNumber(minute, false)}
                 </SelectItem>
               ))}
             </SelectContent>

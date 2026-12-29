@@ -4,6 +4,7 @@ import { CarFront, CalendarDays, Users } from "lucide-react";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { formatPersianNumber } from "@/lib/formatters";
 
 import { useAdminCustomers } from "../hooks/useAdminCustomers";
 
@@ -51,7 +52,7 @@ export default function AdminCustomers() {
       ) : (
         <>
           <p className="text-sm text-muted-foreground">
-            تعداد مشتریان: {customers.length.toLocaleString("fa-IR")}
+            تعداد مشتریان: {formatPersianNumber(customers.length)}
           </p>
 
           <div className="grid gap-4">
@@ -77,14 +78,14 @@ export default function AdminCustomers() {
                     <div className="flex items-center gap-1.5">
                       <CarFront className="size-4" />
                       <span>
-                        {customer.vehicleCount.toLocaleString("fa-IR")} خودرو
+                        {formatPersianNumber(customer.vehicleCount)} خودرو
                       </span>
                     </div>
 
                     <div className="flex items-center gap-1.5">
                       <CalendarDays className="size-4" />
                       <span>
-                        {customer.appointmentCount.toLocaleString("fa-IR")} نوبت
+                        {formatPersianNumber(customer.appointmentCount)} نوبت
                       </span>
                     </div>
                   </div>

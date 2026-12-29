@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { useAdminCustomer } from "../hooks/useAdminCustomer";
 import { useAdminCustomerAppointments } from "../hooks/useAdminCustomerAppointments";
 import { AdminAppointmentCard } from "@/features/appointments/components/AdminAppointmentCard";
+import { formatPersianNumber } from "@/lib/formatters";
 
 type AdminCustomerDetailsProps = {
   customerId: string;
@@ -90,7 +91,7 @@ export default function AdminCustomerDetails({
             <div>
               <p className="text-sm text-muted-foreground">تعداد خودروها</p>
               <p className="font-semibold tabular-nums">
-                {customer.vehicleCount.toLocaleString("fa-IR")}
+                {formatPersianNumber(customer.vehicleCount)}
               </p>
             </div>
           </div>
@@ -100,7 +101,7 @@ export default function AdminCustomerDetails({
             <div>
               <p className="text-sm text-muted-foreground">تعداد نوبت‌ها</p>
               <p className="font-semibold tabular-nums">
-                {customer.appointmentCount.toLocaleString("fa-IR")}
+                {formatPersianNumber(customer.appointmentCount)}
               </p>
             </div>
           </div>

@@ -25,6 +25,10 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import {
+  formatPersianCurrency,
+  formatPersianNumber,
+} from "@/lib/formatters";
 
 const statusLabels = {
   Pending: "در انتظار تأیید",
@@ -78,7 +82,7 @@ export function AdminAppointmentCard({
     <div className="rounded-xl border bg-card p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="font-semibold">
-          نوبت #{appointment.id.toLocaleString("fa-IR")}
+          نوبت #{formatPersianNumber(appointment.id)}
         </p>
 
         <Badge className={statusStyles[appointment.status]}>
@@ -120,7 +124,7 @@ export function AdminAppointmentCard({
         </p>
 
         <p className="font-semibold tabular-nums">
-          {appointment.price.toLocaleString("fa-IR")} تومان
+          {formatPersianCurrency(appointment.price)}
         </p>
       </div>
 

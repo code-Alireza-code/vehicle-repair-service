@@ -1,3 +1,5 @@
+import { toEnglishDigits } from "./formatters";
+
 export function getJalaliYear() {
   const currentJalaliYear = Number(
     new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
@@ -5,7 +7,7 @@ export function getJalaliYear() {
     })
       .format(new Date())
       .replace(/[^\d۰-۹]/g, "")
-      .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0)),
+      .replace(/[۰-۹]/g, (digit) => toEnglishDigits(digit)),
   );
 
   return currentJalaliYear;

@@ -2,6 +2,7 @@ import { CalendarDays, CarFront, Clock, Wrench } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { formatPersianCurrency } from "@/lib/formatters";
 
 import type {
   Appointment,
@@ -46,8 +47,6 @@ const timeFormatter = new Intl.DateTimeFormat("fa-IR", {
   hour: "2-digit",
   minute: "2-digit",
 });
-
-const priceFormatter = new Intl.NumberFormat("fa-IR");
 
 export function CustomerAppointmentCard({
   appointment,
@@ -109,7 +108,7 @@ export function CustomerAppointmentCard({
           <div>
             <p className="text-sm text-muted-foreground">هزینه</p>
             <p className="font-medium">
-              {priceFormatter.format(appointment.price)} تومان
+              {formatPersianCurrency(appointment.price)}
             </p>
           </div>
         </div>

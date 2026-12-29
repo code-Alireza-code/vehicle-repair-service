@@ -4,6 +4,7 @@ import { useAdminCustomers } from "@/features/customers/hooks/useAdminCustomers"
 import { useAdminAppointments } from "@/features/appointments/hooks/useAdminAppointments";
 
 import { Card, CardContent } from "@/components/ui/card";
+import { formatPersianNumber } from "@/lib/formatters";
 
 export function AdminDashboardStats() {
   const customersQuery = useAdminCustomers();
@@ -86,7 +87,7 @@ export function AdminDashboardStats() {
               <div>
                 <p className="text-sm text-muted-foreground">{stat.title}</p>
                 <p className="mt-2 text-2xl font-bold tabular-nums text-center">
-                  {stat.value.toLocaleString("fa-IR")}
+                  {formatPersianNumber(stat.value)}
                 </p>
               </div>
 

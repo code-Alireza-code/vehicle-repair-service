@@ -2,6 +2,7 @@ import { CheckCircle2, Clock, Wrench } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { formatPersianCurrency } from "@/lib/formatters";
 
 import type { Service } from "../types/service.types";
 
@@ -9,8 +10,6 @@ type ServiceCardProps = {
   service: Service;
   onBook: (service: Service) => void;
 };
-
-const priceFormatter = new Intl.NumberFormat("fa-IR");
 
 export function ServiceCard({ service, onBook }: ServiceCardProps) {
   return (
@@ -35,7 +34,7 @@ export function ServiceCard({ service, onBook }: ServiceCardProps) {
         <span className="text-sm text-muted-foreground">هزینه خدمت</span>
 
         <span className="font-bold tabular-nums">
-          {priceFormatter.format(service.price)} تومان
+          {formatPersianCurrency(service.price)}
         </span>
       </div>
 

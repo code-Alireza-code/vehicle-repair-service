@@ -1,13 +1,12 @@
 import { Check, Wrench } from "lucide-react";
 import { useServices } from "@/features/services/hooks/useServices";
 import type { Service } from "@/features/services/types/service.types";
+import { formatPersianCurrency } from "@/lib/formatters";
 
 type ServiceSelectionStepProps = {
   selectedServiceId: number | null;
   onSelect: (service: Service) => void;
 };
-
-const priceFormatter = new Intl.NumberFormat("fa-IR");
 
 export function ServiceSelectionStep({
   selectedServiceId,
@@ -85,7 +84,7 @@ export function ServiceSelectionStep({
 
             <div className="mt-4 flex items-center justify-between gap-3">
               <span className="font-semibold">
-                {priceFormatter.format(service.price)} تومان
+                {formatPersianCurrency(service.price)}
               </span>
 
               {!service.isActive && (

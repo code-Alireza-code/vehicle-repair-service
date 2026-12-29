@@ -5,6 +5,7 @@ import { useAdminAppointments } from "@/features/appointments/hooks/useAdminAppo
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { formatPersianCurrency } from "@/lib/formatters";
 
 const statusLabels = {
   Pending: "در انتظار تأیید",
@@ -113,7 +114,7 @@ export function AdminRecentAppointments() {
                   </Badge>
 
                   <span className="text-sm font-medium tabular-nums">
-                    {appointment.price.toLocaleString("fa-IR")} تومان
+                    {formatPersianCurrency(appointment.price)}
                   </span>
                 </div>
               </div>

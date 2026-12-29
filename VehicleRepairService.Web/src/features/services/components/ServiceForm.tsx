@@ -11,6 +11,11 @@ import {
   serviceSchema,
   type ServiceFormValues,
 } from "../schemas/service.schema";
+import {
+  formatLocalizedNumberInput,
+  parseLocalizedNumber,
+  toEnglishDigits,
+} from "@/lib/formatters";
 
 type ServiceFormProps = {
   defaultValues: ServiceFormValues;
@@ -18,35 +23,6 @@ type ServiceFormProps = {
   isPending: boolean;
   onSubmit: (values: ServiceFormValues) => void;
 };
-
-const priceFormatter = new Intl.NumberFormat("fa-IR", {
-  maximumFractionDigits: 0,
-});
-
-function toEnglishDigits(value: string): string {
-  return value.replace(/[۰-۹٠-٩]/g, (digit) => {
-    const code = digit.charCodeAt(0);
-    return String(
-      code >= 0x06f0 && code <= 0x06f9 ? code - 0x06f0 : code - 0x0660,
-    );
-  });
-}
-
-function parsePrice(value: string): number | undefined {
-  const normalized = toEnglishDigits(value).replace(/[^\d]/g, "");
-
-  if (!normalized) return undefined;
-
-  return Number(normalized);
-}
-
-function formatPrice(value: string): string {
-  const digits = toEnglishDigits(value).replace(/[^\d]/g, "");
-
-  if (!digits) return "";
-
-  return priceFormatter.format(Number(digits));
-}
 
 export function ServiceForm({
   defaultValues,
@@ -56,7 +32,7 @@ export function ServiceForm({
 }: ServiceFormProps) {
   const [priceInput, setPriceInput] = useState(
     defaultValues.price != null
-      ? priceFormatter.format(defaultValues.price)
+      ? formatLocalizedNumberInput(String(defaultValues.price))
       : "",
   );
 
@@ -117,8 +93,8 @@ export function ServiceForm({
 
                 if (!/^\d*$/.test(normalized)) return;
 
-                setPriceInput(formatPrice(normalized));
-                field.onChange(parsePrice(normalized));
+                setPriceInput(formatLocalizedNumberInput(normalized));
+                field.onChange(parseLocalizedNumber(normalized));
               }}
               onBlur={field.onBlur}
               ref={field.ref}

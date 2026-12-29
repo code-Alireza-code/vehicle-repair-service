@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { useAdminAppointments } from "../hooks/useAdminAppointments";
 import { AdminAppointmentCard } from "./AdminAppointmentCard";
+import { formatPersianNumber } from "@/lib/formatters";
 
 type StatusFilter = "All" | "Pending" | "Confirmed" | "Completed" | "Cancelled";
 
@@ -88,7 +89,7 @@ export default function AdminAppointments() {
       ) : (
         <>
           <p className="text-sm text-muted-foreground">
-            {filteredAppointments.length.toLocaleString("fa-IR")} نوبت
+            {formatPersianNumber(filteredAppointments.length)} نوبت
           </p>
 
           <div className="grid gap-4">
