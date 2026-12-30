@@ -22,8 +22,6 @@ public sealed class VehicleService(ApplicationDbContext dbContext) : IVehicleSer
     );
   }
 
-  // private static Task<bool> CheckExistenceByPlate(){}
-
   public async Task<IReadOnlyList<VehicleResponse>> GetAllAsync(
     string ownerId,
     CancellationToken cancellationToken
@@ -81,7 +79,7 @@ public sealed class VehicleService(ApplicationDbContext dbContext) : IVehicleSer
       v =>
         v.LicensePlateFirstPart == request.LicensePlateFirstPart
         && v.LicensePlateLetter == request.LicensePlateLetter
-        && v.LicensePlateFirstPart == request.LicensePlateFirstPart
+        && v.LicensePlateSecondPart == request.LicensePlateSecondPart
         && v.LicensePlateRegionCode == request.LicensePlateRegionCode,
       cancellationToken
     );
@@ -139,7 +137,7 @@ public sealed class VehicleService(ApplicationDbContext dbContext) : IVehicleSer
       );
 
     var vehicleModel = await dbContext.VehicleModels.FirstOrDefaultAsync(
-      vm => vm.Id == request.VehicleModelId,
+      vm => vm.Id == request.VehicleModelId && vm.IsActive,
       cancellationToken
     );
 

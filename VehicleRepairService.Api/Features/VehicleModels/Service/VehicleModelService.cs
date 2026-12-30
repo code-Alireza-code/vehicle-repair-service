@@ -61,7 +61,7 @@ public sealed class VehicleModelService(ApplicationDbContext dbContext) : IVehic
       );
     }
 
-    var vehicleModel = new VehicleModel { Name = request.Name, IsActive = true };
+    var vehicleModel = new VehicleModel { Name = name, IsActive = true };
 
     await dbContext.VehicleModels.AddAsync(vehicleModel, cancellationToken);
     await dbContext.SaveChangesAsync(cancellationToken);
@@ -106,7 +106,7 @@ public sealed class VehicleModelService(ApplicationDbContext dbContext) : IVehic
       );
     }
 
-    vehicleModel.Name = request.Name;
+    vehicleModel.Name = name;
     vehicleModel.IsActive = request.IsActive;
 
     await dbContext.SaveChangesAsync(cancellationToken);

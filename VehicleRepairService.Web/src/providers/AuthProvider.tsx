@@ -25,7 +25,18 @@ type AuthProviderProps = {
   children: ReactNode;
 };
 
-// let refreshPromise: Promise<AuthResponse> | null = null;
+let refreshPromise: Promise<AuthResponse> | null = null;
+
+function refreshAuth(): Promise<AuthResponse> {
+  refreshPromise ??= api
+    .post<AuthResponse>("/auth/refresh")
+    .then((response) => response.data)
+    .finally(() => {
+      refreshPromise = null;
+    });
+
+  return refreshPromise;
+}
 
 export function AuthProvider({ children }: AuthProviderProps) {
   const [accessToken, setAccessTokenState] = useState<string | null>(null);
@@ -44,7 +55,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
     setUser(null);
   }, []);
 
-  // add retry for 401 errors :
   useEffect(() => {
     const interceptorId = api.interceptors.response.use(
       (response) => response,
@@ -67,20 +77,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
         originalRequest._retry = true;
 
         try {
-          // refreshPromise ??= api
-          const authResult = await api
-            .post<AuthResponse>("/auth/refresh")
-            .then((response) => response.data);
-          // .finally(() => {
-          //   refreshPromise = null;
-          // });
-
-          // const auth = await refreshPromise;
-
-          // setAuth(auth);
+          const authResult = await refreshAuth();
           setAuth(authResult);
 
-          // originalRequest.headers.Authorization = `Bearer ${auth.accessToken}`;
           originalRequest.headers.Authorization = `Bearer ${authResult.accessToken}`;
 
           return api(originalRequest);
@@ -101,10 +100,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
     async function initializeAuth() {
       try {
-        const response = await api.post<AuthResponse>("/auth/refresh");
+        const auth = await refreshAuth();
 
         if (isMounted) {
-          setAuth(response.data);
+          setAuth(auth);
         }
       } catch {
         if (isMounted) {
