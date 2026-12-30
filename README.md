@@ -231,6 +231,8 @@ http://localhost:3000
 | `Jwt:Audience`                        | JWT audience                                   |
 | `Jwt:AccessTokenExpirationMinutes`    | Access token lifetime                          |
 | `Jwt:RefreshTokenExpirationDays`      | Refresh token lifetime                         |
+| `Admin:Username`                      | Admin username                                 |
+| `Admin:Password`                      | Admin password                                 |
 | `Cors:AllowedOrigin`                  | Allowed frontend origin                        |
 | `VITE_API_URL`                        | Frontend API base URL                          |
 | `VITE_BACKEND_URL`                    | Backend URL used by the Vite development proxy |
