@@ -155,6 +155,8 @@ Configure the database connection string and JWT signing key:
 ```bash
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "YOUR_CONNECTION_STRING"
 dotnet user-secrets set "Jwt:SecretKey" "YOUR_BASE64_ENCODED_SECRET_KEY"
+dotnet user-secrets set "Admin:Username" "YOUR_Admin_Account_username"
+dotnet user-secrets set "Admin:Password" "YOUR_Admin_Account_password"
 ```
 
 The JWT signing key should be a randomly generated 256-bit (32-byte) key encoded in Base64.
