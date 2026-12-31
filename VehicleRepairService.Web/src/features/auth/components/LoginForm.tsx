@@ -41,6 +41,7 @@ export function LoginForm() {
 
         navigate({
           to: auth.user.role === "Admin" ? "/admin" : "/customer",
+          replace: true,
         });
       },
       onError: (error) => {

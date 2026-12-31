@@ -3,7 +3,7 @@ import { z } from "zod";
 import AppointmentBooking from "@/features/appointments/components/AppointmentBooking";
 
 const searchSchema = z.object({
-  serviceId: z.coerce.number().int().positive().optional(),
+  serviceId: z.coerce.number().int().positive().optional().catch(undefined),
 });
 
 function BookingRoute() {

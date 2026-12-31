@@ -51,6 +51,7 @@ export function RegisterForm() {
 
           navigate({
             to: auth.user.role === "Admin" ? "/admin" : "/customer",
+            replace: true,
           });
         },
         onError: (error) => {
