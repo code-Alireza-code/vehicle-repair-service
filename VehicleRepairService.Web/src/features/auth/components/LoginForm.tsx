@@ -45,9 +45,18 @@ export function LoginForm() {
         });
       },
       onError: (error) => {
-        if (axios.isAxiosError(error) && error.response?.status === 401) {
-          setServerError("نام کاربری یا رمز عبور اشتباه است.");
-          return;
+        if (axios.isAxiosError(error)) {
+          if (error.response?.status === 401) {
+            setServerError("نام کاربری یا رمز عبور اشتباه است.");
+            return;
+          }
+
+          if (error.response?.status === 429) {
+            setServerError(
+              "تعداد درخواست‌های ورود بیش از حد مجاز است. لطفاً کمی صبر کنید و سپس دوباره تلاش کنید.",
+            );
+            return;
+          }
         }
 
         setServerError("خطایی رخ داد. لطفاً دوباره تلاش کنید.");

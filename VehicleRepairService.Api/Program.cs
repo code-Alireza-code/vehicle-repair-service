@@ -17,6 +17,7 @@ builder
   .AddCorsConfiguration(builder.Configuration)
   .AddOpenApiConfiguration()
   .AddAuthenticationConfiguration(builder.Configuration)
+  .AddRateLimiterConfiguration()
   .AddVehicleModelsServices()
   .AddVehicleServices()
   .AddServiceServices()
@@ -34,6 +35,7 @@ app.UseGlobalExceptionHandler();
 app.UseCorsConfiguration();
 
 app.UseAuthentication();
+app.UseRateLimiter();
 app.UseAuthorization();
 
 app.UseOpenApiConfiguration();

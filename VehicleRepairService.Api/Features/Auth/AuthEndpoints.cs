@@ -16,7 +16,7 @@ public static class AuthEndpoints
     var group = endpoints.MapGroup("/api/auth").WithTags("Auth");
 
     group.MapPost("/register", RegisterAsync);
-    group.MapPost("/login", LoginAsync);
+    group.MapPost("/login", LoginAsync).RequireRateLimiting("Login");
     group.MapPost("/refresh", RefreshAsync).AddEndpointFilter<OriginValidationEndpointFilter>();
     group.MapPost("/logout", LogoutAsync).AddEndpointFilter<OriginValidationEndpointFilter>();
     group.MapGet("/me", GetCurrentUser).RequireAuthorization();
