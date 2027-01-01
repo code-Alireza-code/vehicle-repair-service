@@ -11,6 +11,8 @@ public static class IdentityExtensions
     services
       .AddIdentityCore<ApplicationUser>(options =>
       {
+        options.User.AllowedUserNameCharacters=          "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-";
+
         options.Password.RequiredLength = 8;
         options.Password.RequireDigit = false;
         options.Password.RequireLowercase = false;
